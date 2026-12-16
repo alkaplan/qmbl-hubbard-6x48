@@ -1,0 +1,402 @@
+{
+  "model": "Hubbard",
+  "lattice": "rectangular-6x48",
+  "n_sites": 288,
+  "boundary": "P",
+  "params": {
+    "Nf": 126,
+    "U": 12
+  },
+  "instance_id": "Hubbard/rectangular-6x48_288_P_126_12",
+  "rows": [
+    {
+      "energy": -180.16,
+      "sigma": 0.01,
+      "energy_variance": 21.5,
+      "dof": 252,
+      "einf": 661.5,
+      "v_score": 0.007648312514695369,
+      "method": "VMC",
+      "ansatz": "Jastrow + BF",
+      "method_detail": "stripe λ = 6 + Jastrow + backflow",
+      "method_as_published": "VMC with stripe of wavelength 6 (+Jastrow and backflow)",
+      "family": "backflow / Pfaffian",
+      "bound_type": "variational",
+      "bound_type_reason": "vmc|\\brbm\\b|\\brnn\\b|jast",
+      "reference": "[code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_126_12/VMC-stripes/vmc_hubbard.sh)",
+      "source": "varbench@2024-10-22",
+      "provenance": "imported",
+      "baseline": true,
+      "compute": {
+        "parameters": 120,
+        "gpu_hours": null,
+        "device": null,
+        "n_devices": null,
+        "samples": null,
+        "wall_clock": null,
+        "cpu_core_hours": null,
+        "bond_dimension": null,
+        "iterations": null,
+        "reported_as": "scripts/Hubbard/rectangular-6x48_288_P_126_12/VMC-stripes/vmc_hubbard.sh: \"../../../../programs/vmc_hubbard/Prep_stripes_wf.x < datprep.d > prep.out\" ; \"../../../../programs/vmc_hubbard/Main_stripes_wf.x < datasvmc.d > VMC.out\" ; \"echo \\\"0 1000 5 0\\\" | .../Energy.x  #energy (<H>/N) + error\" || scripts/Hubbard/rectangular-6x48_288_P_126_12/VMC-stripes/datasvmc.d: \"itestr=2\" \"ngen=500000\" \"nscra=200\" \"&vmc nbra=288\" \"&optimization nbra=288 ... nweight=5000 ibinit=50 ... tau=0.02\" || scripts/Hubbard/rectangular-6x48_288_P_126_12/VMC-stripes/datprep.d &wavefunction: iesm=10 iesd=98 iback(1)=2 iback(2)=2 iback(3)=2 iback(4)=1 iesfree=2 iesup=1 ieskin=2 stripe=6 ; &nelectrons nelup=126 neldo=162 || programs/vmc_hubbard/Main_stripes_wf.f: \"np=iesm+iesd+iesh+ibacktot+iesfree+iessw+iesup+ieskin\"; \"c     itestr=2 VMC ... c     itestr=-2 Full Minimizator\"; \"parameter(nx=48,L=288,...\"",
+        "source": "run script, VarBench methods repository at ed31bb0 (route1a-nqs-pass 2026-09-24): https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/scripts/Hubbard/rectangular-6x48_288_P_126_12/VMC-stripes/vmc_hubbard.sh ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/scripts/Hubbard/rectangular-6x48_288_P_126_12/VMC-stripes/datasvmc.d ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/scripts/Hubbard/rectangular-6x48_288_P_126_12/VMC-stripes/datprep.d ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/programs/vmc_hubbard/Main_stripes_wf.f#L209 ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/programs/vmc_hubbard/Main_stripes_wf.f#L156 (compute pass 2026-09-24)",
+        "scope": "row",
+        "confidence": "medium",
+        "note": "parameters = np = iesm + iesd + iesh + (iback(1..4)) + iesfree + iessw + iesup + ieskin = 10 + 98 + 0 + 7 + 2 + 0 + 1 + 2 = 120 variational parameters (the code's own formula, Main_stripes_wf.f), matching the 120 optimised values listed in datprep.d after the namelists (Jastrow, backflow, pairing/field and chemical-potential terms, in the order the code reads them; &nelectrons nelup=126 neldo=162; one determinant of backflow orbitals per configuration). The script does NOT optimise: datasvmc.d sets itestr=2 (\"VMC\", measurement with the fixed parameters read from datprep.d; itestr=-2 is the minimiser) and the program README says the input files contain \"the optimal variational parameters\". The run it scripts is one measurement of ngen = 500000 Monte Carlo generations of nbra = 288 = N single-electron proposals each (one walker, nw=1), from which Energy.x takes bins of 1000 and drops the first 5. The &optimization namelist in the same file (nweight=5000 generations per SR step, ibinit=50, tau=0.02) is not read at itestr=2, and no file states how many optimisation steps produced the parameters, so samples and iterations (per optimisation step, and optimisation steps) are null. Doubt: the Fortran as committed is compiled for nx=48, L=288 (Main_stripes_wf.f parameter statement), so for this 288-site instance it matches. Searched for the optimisation run: the script, both input files, programs/vmc_hubbard (README, Main_*/Prep_* sources), the VarBench data file and Hubbard/supplements (Imada_group_overview.md, AFQMC.md), the VarBench paper (arXiv:2302.04919, Sec. S3 on VMC). No time is recorded anywhere."
+      },
+      "verified": {
+        "checked_on": "2026-09-29",
+        "scope": "config",
+        "method": "run script scripts/Hubbard/rectangular-6x48_288_P_126_12/VMC-stripes/vmc_hubbard.sh with datprep.d and datasvmc.d, programs/vmc_hubbard/{Prep_stripes_wf.f, Main_stripes_wf.f, Energy.f90, Variance.f} read (varbench/methods@ed31bb0); VarBench history (git clone of github.com/varbench/varbench, partial, read with git log --follow; old names normalised)",
+        "location": "datprep.d: 'ibc=0', 'U=12.d0', 't(1)=1.d0', 't(2)=1.d0', 'nelup=126', 'neldo=162', 'stripe=6', 'ioptr=1'; Prep_stripes_wf.f: 'parameter(nx=48,nh=288,...)', 'c ibc=0 periodic-periodic', 'c for 2D: t_x=t(1) t_y=t(2)', 'c iopt>=0 with p.h.'; datasvmc.d: 'itestr=2' (VMC)",
+        "reported_as": "-180.16 | 0.01 | 21.5 (VarBench upload by L. F. Tocchio)",
+        "conversion": "uploaded directly as totals (ltocchio, 2021-09-24..10-04); per site -0.62556",
+        "note": "48 x 6 torus (the compiled nx = 48, nh = 288; ny = nh/nx = 6), periodic in both directions, t = 1, no t', U = 12 with U n_up n_dn (no constant shift: the diagonal energy is U per doubly occupied site, Main_*_wf.f 'diag(k)=diag(k)-U'), N_up = nelup = 126, N_dn = 288 - neldo = 126 (particle-hole transformed down spins, as the code states for iopt >= 0): the instance. Stripe wavelength 6 as printed. Jastrow + backflow VMC: variational is right. The M11 margins over the uniform state are the physics of the stripe state, not an error. No output log in the repository (scope config). Published corroboration: arXiv:2111.04623v4 (SciPost Phys. 12, 180 (2022)) Table 2, U/t = 12, t'/t = 0, Lx = 48: '-0.6255 (λ = 6)' ('The error bar on the energy is always smaller than 10^-4'); stored -180.16/288 = -0.625556 differs by 5.6e-5.",
+        "source_entry": "VB2-varbench-code-hubbard#59 (qmbl-verify 2026-09-29)",
+        "secondary_of": null
+      },
+      "artifacts": {
+        "code": "https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_126_12/VMC-stripes/vmc_hubbard.sh",
+        "script": "scripts/Hubbard/rectangular-6x48_288_P_126_12/VMC-stripes/vmc_hubbard.sh",
+        "read_from": {
+          "quote": "VarBench README.md: \"`Reference`: the literature reference and the code repository to reproduce the result.\" | Reference cell: [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_126_12/VMC-stripes/vmc_hubbard.sh)",
+          "location": "VarBench table vendor/varbench/Hubbard/rectangular-6x48_288_P_126_12.md, Reference column (VarBench 390a21e); README.md defines the column",
+          "checked_on": "2026-10-22",
+          "pass": "passes/code/code-links-2026-10-22.json"
+        }
+      }
+    },
+    {
+      "energy": -182.065,
+      "sigma": 0.005,
+      "energy_variance": null,
+      "dof": 252,
+      "einf": 661.5,
+      "v_score": null,
+      "method": "FN-GFMC",
+      "ansatz": "Jastrow + BF",
+      "method_detail": "stripe λ = 6 + Jastrow + backflow",
+      "method_as_published": "FN on the state above",
+      "family": "AFQMC / GFMC",
+      "bound_type": "projected",
+      "bound_type_reason": "fixed[- ]node|^fn\\b|\\bfn",
+      "reference": "[code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_126_12/FN-stripes/fn_hubbard.sh)",
+      "source": "varbench@2024-10-22",
+      "provenance": "imported",
+      "baseline": true,
+      "verified": {
+        "checked_on": "2026-09-29",
+        "scope": "config",
+        "method": "run script scripts/Hubbard/rectangular-6x48_288_P_126_12/FN-stripes/fn_hubbard.sh with datprep.d and datasfn.d, programs/vmc_hubbard/{Prep_stripes_wf.f, Main_stripes_wf.f, Energy.f90, Variance.f} read (varbench/methods@ed31bb0); VarBench history (git clone of github.com/varbench/varbench, partial, read with git log --follow; old names normalised)",
+        "location": "datprep.d: 'ibc=0', 'U=12.d0', 't(1)=1.d0', 't(2)=1.d0', 'nelup=126', 'neldo=162', 'stripe=6', 'ioptr=1'; Prep_stripes_wf.f: 'parameter(nx=48,nh=288,...)', 'c ibc=0 periodic-periodic', 'c for 2D: t_x=t(1) t_y=t(2)', 'c iopt>=0 with p.h.'; datasfn.d: 'itestr=1' (Main_stripes_wf.f: 'c itestr=1 FN'), 'gamma=0.d0', 'etry=-0.63d0'",
+        "reported_as": "-182.065 | 0.005 |  (VarBench upload by L. F. Tocchio)",
+        "conversion": "uploaded directly as totals (ltocchio, 2021-09-24..10-04); per site -0.63217",
+        "note": "48 x 6 torus (the compiled nx = 48, nh = 288; ny = nh/nx = 6), periodic in both directions, t = 1, no t', U = 12 with U n_up n_dn (no constant shift: the diagonal energy is U per doubly occupied site, Main_*_wf.f 'diag(k)=diag(k)-U'), N_up = nelup = 126, N_dn = 288 - neldo = 126 (particle-hole transformed down spins, as the code states for iopt >= 0): the instance. Stripe wavelength 6 as printed. Lattice fixed-node GFMC (gamma = 0) on the VMC state: projected is right; its trial energy etry agrees with the result per site. The M3 flag (FN below the best variational bound) is expected: FN improves on its own trial state. No output log in the repository (scope config). FN not printed in the papers.",
+        "source_entry": "VB2-varbench-code-hubbard#60 (qmbl-verify 2026-09-29; reader verification, not in a skeptic's scope; applied by ruling A2, 2026-10-02)",
+        "secondary_of": null
+      },
+      "artifacts": {
+        "code": "https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_126_12/FN-stripes/fn_hubbard.sh",
+        "script": "scripts/Hubbard/rectangular-6x48_288_P_126_12/FN-stripes/fn_hubbard.sh",
+        "read_from": {
+          "quote": "VarBench README.md: \"`Reference`: the literature reference and the code repository to reproduce the result.\" | Reference cell: [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_126_12/FN-stripes/fn_hubbard.sh)",
+          "location": "VarBench table vendor/varbench/Hubbard/rectangular-6x48_288_P_126_12.md, Reference column (VarBench 390a21e); README.md defines the column",
+          "checked_on": "2026-10-22",
+          "pass": "passes/code/code-links-2026-10-22.json"
+        }
+      }
+    },
+    {
+      "energy": -179.212,
+      "sigma": 0.008,
+      "energy_variance": 34.9,
+      "dof": 252,
+      "einf": 661.5,
+      "v_score": 0.012443182617182344,
+      "method": "VMC",
+      "ansatz": "Jastrow + BF",
+      "method_detail": "uniform BCS + Jastrow + backflow",
+      "method_as_published": "VMC with uniform BCS (+Jastrow and backflow)",
+      "family": "backflow / Pfaffian",
+      "bound_type": "variational",
+      "bound_type_reason": "vmc|\\brbm\\b|\\brnn\\b|jast",
+      "reference": "[paper](https://doi.org/10.1126/science.adg9774) (Wu et al., Science 386, 296 (2024), arXiv:2302.04919: VarBench dataset, number uploaded by Luca F. Tocchio on 2021-10-01, commit f9fadda) [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_126_12/VMC-uniform/vmc_hubbard.sh)",
+      "source": "varbench@2024-10-22",
+      "provenance": "imported",
+      "baseline": true,
+      "compute": {
+        "parameters": 119,
+        "gpu_hours": null,
+        "device": null,
+        "n_devices": null,
+        "samples": null,
+        "wall_clock": null,
+        "cpu_core_hours": null,
+        "bond_dimension": null,
+        "iterations": null,
+        "reported_as": "scripts/Hubbard/rectangular-6x48_288_P_126_12/VMC-uniform/vmc_hubbard.sh: \"../../../../programs/vmc_hubbard/Prep_uniform_wf.x < datprep.d > prep.out\" ; \"../../../../programs/vmc_hubbard/Main_uniform_wf.x < datasvmc.d > VMC.out\" ; \"echo \\\"0 1000 5 0\\\" | .../Energy.x  #energy (<H>/N) + error\" || scripts/Hubbard/rectangular-6x48_288_P_126_12/VMC-uniform/datasvmc.d: \"itestr=2\" \"ngen=500000\" \"nscra=200\" \"&vmc nbra=288\" \"&optimization nbra=288 ... nweight=5000 ibinit=50 ... tau=0.02\" || scripts/Hubbard/rectangular-6x48_288_P_126_12/VMC-uniform/datprep.d &wavefunction: iesm=10 iesd=98 iback(1)=2 iback(2)=2 iback(3)=2 iback(4)=1 iesfree=2 iesup=1 ieskin=1 ; &nelectrons nelup=126 neldo=162 || programs/vmc_hubbard/Main_uniform_wf.f: \"np=iesm+iesd+iesh+ibacktot+iesfree+iessw+iesup+ieskin\"; \"c     itestr=2 VMC ... c     itestr=-2 Full Minimizator\"; \"parameter(nx=45,L=270,...\"",
+        "source": "run script, VarBench methods repository at ed31bb0 (route1a-nqs-pass 2026-09-24): https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/scripts/Hubbard/rectangular-6x48_288_P_126_12/VMC-uniform/vmc_hubbard.sh ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/scripts/Hubbard/rectangular-6x48_288_P_126_12/VMC-uniform/datasvmc.d ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/scripts/Hubbard/rectangular-6x48_288_P_126_12/VMC-uniform/datprep.d ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/programs/vmc_hubbard/Main_uniform_wf.f#L205 ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/programs/vmc_hubbard/Main_uniform_wf.f#L152 (compute pass 2026-09-24)",
+        "scope": "row",
+        "confidence": "medium",
+        "note": "parameters = np = iesm + iesd + iesh + (iback(1..4)) + iesfree + iessw + iesup + ieskin = 10 + 98 + 0 + 7 + 2 + 0 + 1 + 1 = 119 variational parameters (the code's own formula, Main_uniform_wf.f), matching the 119 optimised values listed in datprep.d after the namelists (Jastrow, backflow, pairing/field and chemical-potential terms, in the order the code reads them; &nelectrons nelup=126 neldo=162; one determinant of backflow orbitals per configuration). The script does NOT optimise: datasvmc.d sets itestr=2 (\"VMC\", measurement with the fixed parameters read from datprep.d; itestr=-2 is the minimiser) and the program README says the input files contain \"the optimal variational parameters\". The run it scripts is one measurement of ngen = 500000 Monte Carlo generations of nbra = 288 = N single-electron proposals each (one walker, nw=1), from which Energy.x takes bins of 1000 and drops the first 5. The &optimization namelist in the same file (nweight=5000 generations per SR step, ibinit=50, tau=0.02) is not read at itestr=2, and no file states how many optimisation steps produced the parameters, so samples and iterations (per optimisation step, and optimisation steps) are null. Doubt: the Fortran as committed is compiled for nx=45, L=270 (Main_uniform_wf.f parameter statement), so for this 288-site instance the program must be edited and recompiled before the script can run. Searched for the optimisation run: the script, both input files, programs/vmc_hubbard (README, Main_*/Prep_* sources), the VarBench data file and Hubbard/supplements (Imada_group_overview.md, AFQMC.md), the VarBench paper (arXiv:2302.04919, Sec. S3 on VMC). No time is recorded anywhere."
+      },
+      "corrections": [
+        {
+          "field": "reference",
+          "to": "[paper](https://doi.org/10.1126/science.adg9774) (Wu et al., Science 386, 296 (2024), arXiv:2302.04919: VarBench dataset, number uploaded by Luca F. Tocchio on 2021-10-01, commit f9fadda) [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_126_12/VMC-uniform/vmc_hubbard.sh)",
+          "reported_as": "VarBench upload f9fadda: -179.212",
+          "location": "VarBench history of Hubbard/rectangular-6x48_288_P_126_12.md: 2021-10-01, commit f9fadda",
+          "version_read": "VarBench git history (qmbl-runs/qmbl-verify-2026-09-29/varbench-history, git log -S / git show), read 2026-10-02",
+          "conversion": "none (citation)",
+          "checked_on": "2026-10-02",
+          "reason": "The linked script recompiles programs/vmc_hubbard, whose committed uniform program hard-codes its cluster (parameters nx, nh), so as committed it builds a 45 x 6 cluster, not this instance; the inputs otherwise match it (VB2). His published size-averaged 6 x 48 energies agree with this upload to 1e-4 (arXiv:1905.02658v2 Table 1; arXiv:2111.04623v4 Tables 1 and 2), but the reader found the stored digits only in the upload. So the number is cited to the dataset with the uploader named. Ruling E5 (2026-10-02): a variational row cites the VarBench dataset with the uploader named (ruling 1); the link stays and no row is flagged.",
+          "source_entry": "VB2-varbench-code-hubbard#67 (qmbl-verify 2026-09-29, ambiguous); ruling E5, 2026-10-02",
+          "from": "[code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_126_12/VMC-uniform/vmc_hubbard.sh)"
+        }
+      ],
+      "artifacts": {
+        "code": "https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_126_12/VMC-uniform/vmc_hubbard.sh",
+        "script": "scripts/Hubbard/rectangular-6x48_288_P_126_12/VMC-uniform/vmc_hubbard.sh",
+        "read_from": {
+          "quote": "VarBench README.md: \"`Reference`: the literature reference and the code repository to reproduce the result.\" | Reference cell: [paper](https://doi.org/10.1126/science.adg9774) (Wu et al., Science 386, 296 (2024), arXiv:2302.04919: VarBench dataset, number uploaded by Luca F. Tocchio on 2021-10-01, commit f9fadda) [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_126_12/VMC-uniform/vmc_hubbard.sh)",
+          "location": "VarBench table vendor/varbench/Hubbard/rectangular-6x48_288_P_126_12.md, Reference column (VarBench 390a21e); README.md defines the column",
+          "checked_on": "2026-10-22",
+          "pass": "passes/code/code-links-2026-10-22.json"
+        }
+      }
+    },
+    {
+      "energy": -181.338,
+      "sigma": 0.004,
+      "energy_variance": null,
+      "dof": 252,
+      "einf": 661.5,
+      "v_score": null,
+      "method": "FN-GFMC",
+      "ansatz": "Jastrow + BF",
+      "method_detail": "uniform BCS + Jastrow + backflow",
+      "method_as_published": "FN on the state above",
+      "family": "AFQMC / GFMC",
+      "bound_type": "projected",
+      "bound_type_reason": "fixed[- ]node|^fn\\b|\\bfn",
+      "reference": "[paper](https://doi.org/10.1126/science.adg9774) (Wu et al., Science 386, 296 (2024), arXiv:2302.04919: VarBench dataset, number uploaded by Luca F. Tocchio on 2021-10-04, commit adc4c4a) [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_126_12/FN-uniform/fn_hubbard.sh)",
+      "source": "varbench@2024-10-22",
+      "provenance": "imported",
+      "baseline": true,
+      "corrections": [
+        {
+          "field": "reference",
+          "to": "[paper](https://doi.org/10.1126/science.adg9774) (Wu et al., Science 386, 296 (2024), arXiv:2302.04919: VarBench dataset, number uploaded by Luca F. Tocchio on 2021-10-04, commit adc4c4a) [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_126_12/FN-uniform/fn_hubbard.sh)",
+          "reported_as": "VarBench upload adc4c4a: -181.338",
+          "location": "VarBench history of Hubbard/rectangular-6x48_288_P_126_12.md: 2021-10-04, commit adc4c4a",
+          "version_read": "VarBench git history (qmbl-runs/qmbl-verify-2026-09-29/varbench-history, git log -S / git show), read 2026-10-02",
+          "conversion": "none (citation)",
+          "checked_on": "2026-10-02",
+          "reason": "The linked script recompiles programs/vmc_hubbard, whose committed uniform program hard-codes its cluster (parameters nx, nh), so as committed it builds a 45 x 6 cluster, not this instance; the inputs otherwise match it (VB2). The reader found the fixed-node energies only in the uploads. So the number is cited to the dataset with the uploader named. Ruling E5 (2026-10-02): a variational row cites the VarBench dataset with the uploader named (ruling 1); the link stays and no row is flagged.",
+          "source_entry": "VB2-varbench-code-hubbard#68 (qmbl-verify 2026-09-29, ambiguous); ruling E5, 2026-10-02",
+          "from": "[code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_126_12/FN-uniform/fn_hubbard.sh)"
+        }
+      ],
+      "artifacts": {
+        "code": "https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_126_12/FN-uniform/fn_hubbard.sh",
+        "script": "scripts/Hubbard/rectangular-6x48_288_P_126_12/FN-uniform/fn_hubbard.sh",
+        "read_from": {
+          "quote": "VarBench README.md: \"`Reference`: the literature reference and the code repository to reproduce the result.\" | Reference cell: [paper](https://doi.org/10.1126/science.adg9774) (Wu et al., Science 386, 296 (2024), arXiv:2302.04919: VarBench dataset, number uploaded by Luca F. Tocchio on 2021-10-04, commit adc4c4a) [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_126_12/FN-uniform/fn_hubbard.sh)",
+          "location": "VarBench table vendor/varbench/Hubbard/rectangular-6x48_288_P_126_12.md, Reference column (VarBench 390a21e); README.md defines the column",
+          "checked_on": "2026-10-22",
+          "pass": "passes/code/code-links-2026-10-22.json"
+        }
+      }
+    },
+    {
+      "energy": -180.144,
+      "sigma": null,
+      "energy_variance": null,
+      "dof": 252,
+      "einf": 661.5,
+      "v_score": null,
+      "method": "VMC",
+      "ansatz": "Jastrow + BF",
+      "method_detail": "stripe λ = 6 + Jastrow + backflow",
+      "method_as_published": "VMC, stripe λ = 6 (Jastrow + backflow)",
+      "family": "backflow / Pfaffian",
+      "bound_type": "variational",
+      "bound_type_reason": "variational ansatz at a stated size; energy is an upper bound (assigned during source reading)",
+      "reference": "Marino, Becca & Tocchio, Stripes in the extended t-t' Hubbard model: A Variational Monte Carlo analysis, SciPost Phys. 12, 180 (2022), arXiv:2111.04623",
+      "peer_reviewed": true,
+      "source": "sweep-allresults-2026-10-07",
+      "provenance": "primary",
+      "verified": {
+        "checked_on": "2026-10-07",
+        "method": "source text of arXiv:2111.04623 read locally (arXiv HTML or pypdf layout text); value copied from the harvested cell and the text, no LLM transcription of numbers; single reading",
+        "reported_as": "-0.6255",
+        "note": "Table 2 (U/t = 12, Lx = 48), row t'/t = 0, column E_stripe (λ = 6); no per-value error bar | Energy per site in units of t on Lx x 6 ladders with 'periodic boundary conditions along both the x and the y directions', hole doping 1/8 (n = 7/8). 'The error bar on the energy is always smaller than 10^-4' is one statement for the whole table, not a per-value sigma.",
+        "secondary_of": null,
+        "second_read": {
+          "checked_on": "2026-10-07",
+          "scope": "value",
+          "method": "arXiv:2111.04623v4 PDF (md5 9a4166ea..., = qmbl/sources/2111.04623.pdf), pypdf plain + layout text extracted locally; TeX source arXiv e-print v4 (MBT_Stripes_last.tex lines 146, 257-274, 389-412)",
+          "location": "Table 2 (U/t = 12, Lx = 48), row t'/t = 0, column E_stripe '-0.6255 (λ = 6)', p. 11 (TeX line 407)",
+          "reported_as": "-0.6255 per site, units of t ('The error bar on the energy is always smaller than 10−4')",
+          "conversion": "-0.6255 x 288 = -180.144 (stored -180.144); sigma null (one bound for the whole table, not a per-value sigma)",
+          "note": "C1: Eq. (1) t-t'-U Hubbard, no constant shift; t' = 0 here, so VarBench's plain Hubbard. C3: 'ladders with L = Lx × 6 sites and periodic boundary conditions along both the x and the y directions' (Sec. 2) -> rectangular-6x48_288_P; the group's 6 x 48 VarBench decks run ibc=0 ('periodic-periodic'). C4: δ = 1/8, N = 252 = 126 + 126 (N↑ = N↓ not printed; singlet BCS term of Eq. (9) in both states, and the group's deck for 6 x 48 uses nelup=126, neldo=162); stripe wavelength λ = 6 imposed (Lx = 2kλ). C5: U/t = 12, t' = 0. Variational VMC energy (Jastrow + backflow), own number; no per-value sigma, as stored. No duplicate: the instance's other rows are Tocchio's 2021 VarBench uploads of the same group's code (ltocchio, Sept/Oct 2021, before arXiv v1), different numbers: VarBench 'VMC with stripe of wavelength 6 (+Jastrow and backflow)' -180.16(1) = -0.625556 per site (rounds to -0.6256; only a truncation would print -0.6255), against the paper's -0.6255; the VarBench U = 8 uploads would print -0.7483 and -0.7436, so the paper's table is a separate run. SciPost Phys. 12, 180 not read (scipost.org bot check); arXiv v4 is dated after publication (2022-06-01). peer_reviewed true.",
+          "source_entry": "RP6-hubbard-j1j2#14"
+        },
+        "journal_read": {
+          "checked_on": "2026-10-15",
+          "scope": "value",
+          "method": "published PDF SciPost Phys. 12, 180 (2022), sources/journal/scipost12-180.pdf, sha256 820f88a4 (fetched in the logged-in automation browser, in-page fetch of scipost.org/SciPostPhys.12.6.180/pdf), pypdf layout + plain (scipost12-180.R5.*.txt); compared with arXiv:2111.04623v4 (sources/arxiv/2111.04623v4.pdf, sha256 5e123436, layout)",
+          "location": "Table 2 (p. 10, U/t = 12, Lx = 48), row t'/t = 0, column Estripe '-0.6255 (λ = 6)'",
+          "reported_as": "-0.6255 per site, units of t (caption: 'The error bar on the energy is always smaller than 10−4')",
+          "conversion": "-0.6255 x 288 = -180.144",
+          "note": "Journal and arXiv v4 print the same value (arXiv Table 2 same row). Journal Sec. 2 (p. 4): 'ladders with L = Lx × 6 sites and periodic boundary conditions along both the x and the y directions' (the introduction, p. 3, calls it a '6-leg cylinder geometry', in both versions; Sec. 2 is the explicit statement and matches the stored P). Eq. (1) t-t'-U Hubbard, no constant shift; t' = 0, doping 1/8; Jastrow + backflow VMC, variational; sigma null right (one table-wide bound). Received 01-12-2021, published 01-06-2022; reference and peer_reviewed true are right. No field changes.",
+          "source_entry": "R5-browser#4"
+        }
+      }
+    },
+    {
+      "energy": -179.3376,
+      "sigma": null,
+      "energy_variance": null,
+      "dof": 252,
+      "einf": 661.5,
+      "v_score": null,
+      "method": "VMC",
+      "ansatz": "Jastrow + BF",
+      "method_detail": "uniform + Jastrow + backflow",
+      "method_as_published": "VMC, uniform state (Jastrow + backflow)",
+      "family": "backflow / Pfaffian",
+      "bound_type": "variational",
+      "bound_type_reason": "variational ansatz at a stated size; energy is an upper bound (assigned during source reading)",
+      "reference": "Marino, Becca & Tocchio, Stripes in the extended t-t' Hubbard model: A Variational Monte Carlo analysis, SciPost Phys. 12, 180 (2022), arXiv:2111.04623",
+      "peer_reviewed": true,
+      "source": "sweep-allresults-2026-10-07",
+      "provenance": "primary",
+      "verified": {
+        "checked_on": "2026-10-07",
+        "method": "source text of arXiv:2111.04623 read locally (arXiv HTML or pypdf layout text); value copied from the harvested cell and the text, no LLM transcription of numbers; single reading",
+        "reported_as": "-0.6227",
+        "note": "Table 2 (U/t = 12, Lx = 48), row t'/t = 0, column E_uniform; no per-value error bar | Energy per site in units of t on Lx x 6 ladders with 'periodic boundary conditions along both the x and the y directions', hole doping 1/8 (n = 7/8). 'The error bar on the energy is always smaller than 10^-4' is one statement for the whole table, not a per-value sigma.",
+        "secondary_of": null,
+        "second_read": {
+          "checked_on": "2026-10-07",
+          "scope": "value",
+          "method": "arXiv:2111.04623v4 PDF (md5 9a4166ea..., = qmbl/sources/2111.04623.pdf), pypdf plain + layout text extracted locally; TeX source arXiv e-print v4 (MBT_Stripes_last.tex lines 146, 257-274, 389-412)",
+          "location": "Table 2 (U/t = 12, Lx = 48), row t'/t = 0, column E_uniform, p. 11 (TeX line 407)",
+          "reported_as": "-0.6227 per site, units of t ('The error bar on the energy is always smaller than 10−4')",
+          "conversion": "-0.6227 x 288 = -179.3376 (stored -179.3376); sigma null (one bound for the whole table, not a per-value sigma)",
+          "note": "C1: Eq. (1) t-t'-U Hubbard, no constant shift; t' = 0 here, so VarBench's plain Hubbard. C3: 'ladders with L = Lx × 6 sites and periodic boundary conditions along both the x and the y directions' (Sec. 2) -> rectangular-6x48_288_P; the group's 6 x 48 VarBench decks run ibc=0 ('periodic-periodic'). C4: δ = 1/8, N = 252 = 126 + 126 (N↑ = N↓ not printed; singlet BCS term of Eq. (9) in both states, and the group's deck for 6 x 48 uses nelup=126, neldo=162); uniform state (Δc = Δs = 0, Néel ΔAF allowed). C5: U/t = 12, t' = 0. Variational VMC energy (Jastrow + backflow), own number; no per-value sigma, as stored. No duplicate: the instance's other rows are Tocchio's 2021 VarBench uploads of the same group's code (ltocchio, Sept/Oct 2021, before arXiv v1), different numbers: VarBench 'VMC with uniform BCS (+Jastrow and backflow)' -179.212(8) = -0.622264 per site, 4.4e-4 per site above the paper's uniform state, against the paper's -0.6227; the VarBench U = 8 uploads would print -0.7483 and -0.7436, so the paper's table is a separate run. SciPost Phys. 12, 180 not read (scipost.org bot check); arXiv v4 is dated after publication (2022-06-01). peer_reviewed true.",
+          "source_entry": "RP6-hubbard-j1j2#15"
+        },
+        "journal_read": {
+          "checked_on": "2026-10-15",
+          "scope": "value",
+          "method": "published PDF SciPost Phys. 12, 180 (2022), sources/journal/scipost12-180.pdf, sha256 820f88a4 (fetched in the logged-in automation browser, in-page fetch of scipost.org/SciPostPhys.12.6.180/pdf), pypdf layout + plain (scipost12-180.R5.*.txt); compared with arXiv:2111.04623v4 (sources/arxiv/2111.04623v4.pdf, sha256 5e123436, layout)",
+          "location": "Table 2 (p. 10, U/t = 12, Lx = 48), row t'/t = 0, column Euniform",
+          "reported_as": "-0.6227 per site, units of t (caption: 'The error bar on the energy is always smaller than 10−4')",
+          "conversion": "-0.6227 x 288 = -179.3376",
+          "note": "Journal and arXiv v4 print the same value (arXiv Table 2 same row). Journal Sec. 2 (p. 4): 'ladders with L = Lx × 6 sites and periodic boundary conditions along both the x and the y directions' (the introduction, p. 3, calls it a '6-leg cylinder geometry', in both versions; Sec. 2 is the explicit statement and matches the stored P). Eq. (1) t-t'-U Hubbard, no constant shift; t' = 0, doping 1/8; Jastrow + backflow VMC, variational; sigma null right (one table-wide bound). Received 01-12-2021, published 01-06-2022; reference and peer_reviewed true are right. No field changes.",
+          "source_entry": "R5-browser#5"
+        }
+      }
+    }
+  ],
+  "coverage": [
+    {
+      "checked_on": "2026-11-26",
+      "method": "table harvest of cached arXiv sources (match_tables.mjs --all), every matched paper read for this instance",
+      "screened": [
+        "arXiv:2611.26604",
+        "arXiv:2611.16430",
+        "arXiv:2506.08329",
+        "arXiv:2602.02665"
+      ],
+      "found": 0,
+      "note": "Only papers whose tables matched the instance by size were read; not a citation screen."
+    },
+    {
+      "checked_on": "2026-11-26",
+      "method": "citation screen of the seed papers of the arXiv:2302.04919 benchmark instances, restricted to citing works dated 2024 or later whose text names the model at least 3 times: citing works from OpenAlex and Semantic Scholar (scripts/cited_by.mjs)",
+      "screened_count": 61,
+      "found": 0,
+      "note": "116 citing works, 116 on arXiv, 115 fetched; 61 read in full, 54 excluded by a text filter (no energy to four decimals, or no QMBL model named)."
+    },
+    {
+      "checked_on": "2026-11-26",
+      "method": "citation screen of the seed papers of the Hubbard-rectangular instances, restricted to citing works dated 2024 or later whose text names the model at least 3 times: citing works from OpenAlex and Semantic Scholar (scripts/cited_by.mjs)",
+      "screened": [
+        "arXiv:2604.10156",
+        "arXiv:2609.19490",
+        "arXiv:2608.12465",
+        "arXiv:2310.07813",
+        "arXiv:2403.02073"
+      ],
+      "found": 0,
+      "note": "11 citing works, 11 on arXiv, 11 fetched; 5 read in full, 6 excluded by a text filter (no energy to four decimals, or no QMBL model named)."
+    },
+    {
+      "checked_on": "2026-11-29",
+      "method": "citation screen of the seed papers of the multi-2302_04919 instances, restricted to citing works dated before 2024 whose text names the model at least 3 times: citing works from OpenAlex and Semantic Scholar (scripts/cited_by.mjs)",
+      "screened": [
+        "arXiv:2303.06672",
+        "arXiv:2303.14108",
+        "arXiv:2210.05871",
+        "arXiv:2306.16877",
+        "arXiv:2308.07669"
+      ],
+      "found": 0,
+      "note": "10 citing works, 10 on arXiv, 10 fetched; 5 read in full, 5 excluded by a text filter (no energy to four decimals, or no QMBL model named)."
+    },
+    {
+      "checked_on": "2026-11-29",
+      "method": "citation screen of the seed papers of the Hubbard-rectangular instances, restricted to citing works dated before 2024 whose text names the model at least 3 times: citing works from OpenAlex and Semantic Scholar (scripts/cited_by.mjs)",
+      "screened": [
+        "arXiv:2303.00756",
+        "arXiv:2303.06672",
+        "arXiv:2305.13557"
+      ],
+      "found": 0,
+      "note": "6 citing works, 6 on arXiv, 6 fetched; 3 read in full, 3 excluded by a text filter (no energy to four decimals, or no QMBL model named)."
+    }
+  ],
+  "url": "https://qmbl.org/i/Hubbard/rectangular-6x48_288_P_126_12/",
+  "per_site_divisor": 288,
+  "per_site_label": "E/site",
+  "best": {
+    "exact": null,
+    "variational": {
+      "energy": -180.16,
+      "sigma": 0.01,
+      "method": "VMC",
+      "ansatz": "Jastrow + BF",
+      "method_detail": "stripe λ = 6 + Jastrow + backflow",
+      "reference": "[code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_126_12/VMC-stripes/vmc_hubbard.sh)",
+      "bound_type": "variational",
+      "energy_per_site": -0.6255555555555555
+    },
+    "projected": {
+      "energy": -182.065,
+      "sigma": 0.005,
+      "method": "FN-GFMC",
+      "ansatz": "Jastrow + BF",
+      "method_detail": "stripe λ = 6 + Jastrow + backflow",
+      "reference": "[code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_126_12/FN-stripes/fn_hubbard.sh)",
+      "bound_type": "projected",
+      "energy_per_site": -0.6321701388888888
+    },
+    "extrapolated": null,
+    "approximate": null,
+    "below_exact": []
+  },
+  "no_best_reason": null,
+  "record": {
+    "energy": -182.065,
+    "sigma": 0.005,
+    "method": "FN-GFMC",
+    "ansatz": "Jastrow + BF",
+    "method_detail": "stripe λ = 6 + Jastrow + backflow",
+    "reference": "[code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_126_12/FN-stripes/fn_hubbard.sh)",
+    "bound_type": "projected",
+    "energy_per_site": -0.6321701388888888
+  },
+  "no_record_reason": null
+}
