@@ -1,0 +1,1 @@
+Hubbard 6x48 U=8 Nf=126: stripe SJB minSR, -0.7491025(380) per site

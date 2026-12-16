@@ -1,0 +1,11 @@
+burn 207.82382488250732
+20 292s E/site -0.749303 +- 0.000103 (walker means)
+40 376s E/site -0.749271 +- 0.000073 (walker means)
+60 460s E/site -0.749227 +- 0.000060 (walker means)
+80 544s E/site -0.749177 +- 0.000053 (walker means)
+100 628s E/site -0.749146 +- 0.000047 (walker means)
+120 712s E/site -0.749107 +- 0.000042 (walker means)
+140 796s E/site -0.749092 +- 0.000039 (walker means)
+160 879s E/site -0.749066 +- 0.000036 (walker means)
+180 963s E/site -0.749077 +- 0.000035 (walker means)
+200 1047s E/site -0.749065 +- 0.000033 (walker means)
