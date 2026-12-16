@@ -1,0 +1,29 @@
+name, memory.total [MiB]
+NVIDIA H100 80GB HBM3, 81559 MiB
+Wed Dec 16 04:37:13 UTC 2026
++ QMBL_HUBKERN=/root/work/gpu_kernels python verifier/op_verify.py score --instance-file inst.json --state python:gpu_kernels/lanczos/host_state.py:build --params state.npz --seed 3 --out out/score_seed3.json --max-hours 4
+host_state: U=8.0 alpha=0.01 L=288 nup=120
+/usr/local/lib/python3.13/site-packages/numba/cpython/hashing.py:477: UserWarning: FNV hashing is not implemented in Numba. See PEP 456 https://www.python.org/dev/peps/pep-0456/ for rationale over not using FNV. Numba will continue to work, but hashes for built in types will be computed using siphash24. This will permit e.g. dictionaries to continue to behave as expected, however anything relying on the value of the hash opposed to hash as a derived property is likely to not work as expected.
+  warnings.warn(msg)
+[score] Hubbard/rectangular-6x48_288_P_120_8: hop 0.75 + site exchange 0.25, 64 chains; budget 131072 samples; cap 4.0 h; seed 3
+[score] burn-in 256/256 sweeps per chain, 0.4 min
+[score] local-energy check (block 0): max |dE| 1.14e-13, pass True
+[score] 8192 samples, 9.1 min, E_total -236.641383, sigma_total 0.0551
+[score] 16384 samples, 17.1 min, E_total -236.692387, sigma_total 0.036
+[score] 24576 samples, 25.4 min, E_total -236.683665, sigma_total 0.0343
+[score] 32768 samples, 34.0 min, E_total -236.699549, sigma_total 0.0258
+[score] 40960 samples, 43.0 min, E_total -236.686389, sigma_total 0.0256
+[score] 49152 samples, 51.3 min, E_total -236.685311, sigma_total 0.0251
+[score] 57344 samples, 59.4 min, E_total -236.685673, sigma_total 0.025
+[score] 65536 samples, 67.7 min, E_total -236.690759, sigma_total 0.0184
+[score] 73728 samples, 76.4 min, E_total -236.700847, sigma_total 0.0184
+[score] 81920 samples, 85.2 min, E_total -236.701118, sigma_total 0.0179
+[score] 90112 samples, 93.2 min, E_total -236.703688, sigma_total 0.0176
+[score] 98304 samples, 101.3 min, E_total -236.703610, sigma_total 0.0176
+[score] 106496 samples, 109.8 min, E_total -236.710058, sigma_total 0.0176
+[score] 114688 samples, 118.7 min, E_total -236.714263, sigma_total 0.0176
+[score] 122880 samples, 127.3 min, E_total -236.712164, sigma_total 0.0175
+[score] 131072 samples, 135.2 min, E_total -236.709945, sigma_total 0.0128
+[score] E/site -0.82190953 +- 4.5e-05, status warn, qualified True, 131072 samples, 2.25 h
+rc=0
+Wed Dec 16 06:52:53 UTC 2026

@@ -1,0 +1,4 @@
+# Installed on top of the verifier's requirements.txt (and jax[cuda12]==0.8.3) on a CUDA 12 host:
+# the state's kernels are CuPy (gpu_kernels/hubkern), compiled at first use with NVRTC.
+cupy-cuda12x==14.2.0
+nvidia-cuda-nvrtc-cu12==12.9.86

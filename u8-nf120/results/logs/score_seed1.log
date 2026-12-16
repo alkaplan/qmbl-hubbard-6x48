@@ -1,0 +1,23 @@
+host_state: U=8.0 alpha=0.01 L=288 nup=120
+/usr/local/lib/python3.13/site-packages/numba/cpython/hashing.py:477: UserWarning: FNV hashing is not implemented in Numba. See PEP 456 https://www.python.org/dev/peps/pep-0456/ for rationale over not using FNV. Numba will continue to work, but hashes for built in types will be computed using siphash24. This will permit e.g. dictionaries to continue to behave as expected, however anything relying on the value of the hash opposed to hash as a derived property is likely to not work as expected.
+  warnings.warn(msg)
+[score] Hubbard/rectangular-6x48_288_P_120_8: hop 0.75 + site exchange 0.25, 64 chains; budget 131072 samples; cap 4.0 h; seed 1
+[score] burn-in 256/256 sweeps per chain, 0.5 min
+[score] local-energy check (block 0): max |dE| 8.53e-14, pass True
+[score] 8192 samples, 10.1 min, E_total -236.771059, sigma_total 0.0587
+[score] 16384 samples, 18.9 min, E_total -236.698247, sigma_total 0.0401
+[score] 24576 samples, 27.8 min, E_total -236.680510, sigma_total 0.036
+[score] 32768 samples, 37.0 min, E_total -236.668287, sigma_total 0.0273
+[score] 40960 samples, 46.5 min, E_total -236.688178, sigma_total 0.0257
+[score] 49152 samples, 55.5 min, E_total -236.702202, sigma_total 0.0248
+[score] 57344 samples, 64.1 min, E_total -236.708738, sigma_total 0.0251
+[score] 65536 samples, 73.1 min, E_total -236.715655, sigma_total 0.0197
+[score] 73728 samples, 82.5 min, E_total -236.706829, sigma_total 0.0176
+[score] 81920 samples, 92.0 min, E_total -236.697817, sigma_total 0.0181
+[score] 90112 samples, 100.8 min, E_total -236.695004, sigma_total 0.0175
+[score] 98304 samples, 109.5 min, E_total -236.702011, sigma_total 0.0178
+[score] 106496 samples, 118.6 min, E_total -236.702700, sigma_total 0.0178
+[score] 114688 samples, 128.0 min, E_total -236.701533, sigma_total 0.0179
+[score] 122880 samples, 137.3 min, E_total -236.696018, sigma_total 0.0181
+[score] 131072 samples, 146.0 min, E_total -236.696582, sigma_total 0.0145
+[score] E/site -0.82186313 +- 5e-05, status warn, qualified True, 131072 samples, 2.43 h

@@ -1,0 +1,22 @@
++ export QMBL_HUBKERN=/root/work/gpu_kernels
++ QMBL_HUBKERN=/root/work/gpu_kernels
++ nvidia-smi --query-gpu=name,memory.total --format=csv
+name, memory.total [MiB]
+NVIDIA H100 80GB HBM3, 81559 MiB
++ cd qmbl/stripes
++ PYTHONPATH=../../verifier
++ python verify_ls_prep.py ../../state.npz ../../inst.json ../../out/cfg.npz 0
+/usr/local/lib/python3.13/site-packages/numba/cpython/hashing.py:477: UserWarning: FNV hashing is not implemented in Numba. See PEP 456 https://www.python.org/dev/peps/pep-0456/ for rationale over not using FNV. Numba will continue to work, but hashes for built in types will be computed using siphash24. This will permit e.g. dictionaries to continue to behave as expected, however anything relying on the value of the hash opposed to hash as a derived property is likely to not work as expected.
+  warnings.warn(msg)
+JAX reference for 48 configs (961 padded conns each) in 30s; alpha=0.01; E_loc/site mean -0.8179, max imag 2.8e-13; 1+alpha E_loc in [-3.813, 0.284]
++ python verifier/op_verify.py logpsi-check --instance-file inst.json --state python:gpu_kernels/lanczos/host_state.py:build --params state.npz --configs out/cfg.npz
++ tee out/logpsi_check.json
+host_state: U=8.0 alpha=0.01 L=288 nup=120
+{
+ "n": 48,
+ "max_abs_dlog_abs": 1.1482370609883219e-11,
+ "max_abs_dphase": 3.797643038629971e-15,
+ "pass": true,
+ "framework": "python",
+ "isolation": "child process in its own user, mount, network and PID namespaces (unshare -rmnpf); the scorer's files read-only to it"
+}

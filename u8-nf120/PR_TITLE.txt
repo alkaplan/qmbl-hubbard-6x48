@@ -1,0 +1,1 @@
+Hubbard/rectangular-6x48_288_P_120_8: stripe Slater-Jastrow-backflow + one Lanczos step (Devin), -0.8218892(334)/site

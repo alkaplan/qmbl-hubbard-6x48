@@ -1,0 +1,11 @@
+Lanczos alpha=0.01 bundle, QMBL Hubbard/rectangular-6x48_288_P_120_8, seeds 1+3 (state_hash 823ee2dd6172a66f)
+Unpacks to work_ls/; run from there. Remote: Modal H100, image in qmbl/stripes/modal_verify.py.
+Command per seed S in {1,3}:
+  QMBL_HUBKERN=$PWD/gpu_kernels python verifier/op_verify.py score --instance-file inst.json \
+    --state python:gpu_kernels/lanczos/host_state.py:build --params state.npz --seed S \
+    --out out/score_seedS.json --max-hours 4
+  (wrapped by: STATE=python:gpu_kernels/lanczos/host_state.py:build bash score.sh S --max-hours 4)
+state_hash = sha256 over (host_state.py, state.npz) per verifier external.files_sha256 -> 823ee2dd6172a66f (recomputed)
+verifier: quantum-many-body-leaderboard/verifier @ 922cbd9e751712b2247d7328967ea5c1f32ec582 (work_ls/verifier identical to that tree)
+gpu_kernels: alkaplan/qmbl-hubbard @ 71e666f2da9079f6687c44934811d44584b2135b (branch devin/1797380730-lanczos-modal; every file identical)
+qmbl/stripes: adapter branch devin/1797383334-n120-verifier-adapter (PR #20); used only by ls_check.sh, not by the scored state

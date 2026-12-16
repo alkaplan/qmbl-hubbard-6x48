@@ -1,0 +1,8 @@
+{
+ "n": 48,
+ "max_abs_dlog_abs": 1.1482370609883219e-11,
+ "max_abs_dphase": 3.797643038629971e-15,
+ "pass": true,
+ "framework": "python",
+ "isolation": "child process in its own user, mount, network and PID namespaces (unshare -rmnpf); the scorer's files read-only to it"
+}

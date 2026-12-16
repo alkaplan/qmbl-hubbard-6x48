@@ -1,0 +1,25 @@
+{
+ "model": "Hubbard",
+ "lattice": "rectangular-6x48",
+ "n_sites": 288,
+ "boundary": "P",
+ "params": {
+  "Nf": 120,
+  "U": 8
+ },
+ "instance_id": "Hubbard/rectangular-6x48_288_P_120_8",
+ "rows": [
+  {
+   "energy": -236.376,
+   "sigma": 0.009,
+   "energy_per_site": -0.82075,
+   "sigma_per_site": 3.125e-05,
+   "bound_type": "variational",
+   "method": "VMC",
+   "reference": "[code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_120_8/VMC-stripes/vmc_hubbard.sh)",
+   "energy_variance": 17.3,
+   "method_detail": "stripes wavelength 6 + Jastrow + backflow",
+   "peer_reviewed": true
+  }
+ ]
+}

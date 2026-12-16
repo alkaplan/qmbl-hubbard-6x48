@@ -1,0 +1,23 @@
+host_state: U=8.0 alpha=0.01 L=288 nup=120
+/usr/local/lib/python3.13/site-packages/numba/cpython/hashing.py:477: UserWarning: FNV hashing is not implemented in Numba. See PEP 456 https://www.python.org/dev/peps/pep-0456/ for rationale over not using FNV. Numba will continue to work, but hashes for built in types will be computed using siphash24. This will permit e.g. dictionaries to continue to behave as expected, however anything relying on the value of the hash opposed to hash as a derived property is likely to not work as expected.
+  warnings.warn(msg)
+[score] Hubbard/rectangular-6x48_288_P_120_8: hop 0.75 + site exchange 0.25, 64 chains; budget 131072 samples; cap 4.0 h; seed 2
+[score] burn-in 256/256 sweeps per chain, 0.4 min
+[score] local-energy check (block 0): max |dE| 1.14e-13, pass True
+[score] 8192 samples, 8.9 min, E_total -236.769567, sigma_total 0.0525
+[score] 16384 samples, 16.7 min, E_total -236.749399, sigma_total 0.0338
+[score] 24576 samples, 24.8 min, E_total -236.780723, sigma_total 0.0352
+[score] 32768 samples, 33.2 min, E_total -236.776926, sigma_total 0.0253
+[score] 40960 samples, 42.0 min, E_total -236.762106, sigma_total 0.0254
+[score] 49152 samples, 50.1 min, E_total -236.773489, sigma_total 0.0251
+[score] 57344 samples, 57.9 min, E_total -236.766425, sigma_total 0.0248
+[score] 65536 samples, 66.0 min, E_total -236.766946, sigma_total 0.0178
+[score] 73728 samples, 74.5 min, E_total -236.764146, sigma_total 0.0178
+[score] 81920 samples, 83.2 min, E_total -236.756521, sigma_total 0.0177
+[score] 90112 samples, 91.1 min, E_total -236.753942, sigma_total 0.0177
+[score] 98304 samples, 99.1 min, E_total -236.748714, sigma_total 0.0176
+[score] 106496 samples, 107.3 min, E_total -236.743775, sigma_total 0.0177
+[score] 114688 samples, 115.9 min, E_total -236.732041, sigma_total 0.0177
+[score] 122880 samples, 124.4 min, E_total -236.737264, sigma_total 0.0177
+[score] 131072 samples, 132.2 min, E_total -236.727747, sigma_total 0.0125
+[score] E/site -0.82197134 +- 4.3e-05, status fail, qualified False, 131072 samples, 2.20 h
