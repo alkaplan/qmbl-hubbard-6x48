@@ -1,0 +1,436 @@
+{
+  "model": "Hubbard",
+  "lattice": "rectangular-6x48",
+  "n_sites": 288,
+  "boundary": "P",
+  "params": {
+    "Nf": 132,
+    "U": 8
+  },
+  "instance_id": "Hubbard/rectangular-6x48_288_P_132_8",
+  "rows": [
+    {
+      "energy": -193.735,
+      "sigma": 0.009,
+      "energy_variance": 19.1,
+      "dof": 264,
+      "einf": 484,
+      "v_score": 0.010977854376641082,
+      "method": "VMC",
+      "ansatz": "Jastrow + BF",
+      "method_detail": "stripe λ = 8 + Jastrow + backflow",
+      "method_as_published": "VMC with stripe of wavelength 8 (+Jastrow and backflow)",
+      "family": "backflow / Pfaffian",
+      "bound_type": "variational",
+      "bound_type_reason": "vmc|\\brbm\\b|\\brnn\\b|jast",
+      "reference": "[code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-stripes/vmc_hubbard.sh)",
+      "source": "varbench@2024-10-22",
+      "provenance": "imported",
+      "baseline": true,
+      "compute": {
+        "parameters": 120,
+        "gpu_hours": null,
+        "device": null,
+        "n_devices": null,
+        "samples": null,
+        "wall_clock": null,
+        "cpu_core_hours": null,
+        "bond_dimension": null,
+        "iterations": null,
+        "reported_as": "scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-stripes/vmc_hubbard.sh: \"../../../../programs/vmc_hubbard/Prep_stripes_wf.x < datprep.d > prep.out\" ; \"../../../../programs/vmc_hubbard/Main_stripes_wf.x < datasvmc.d > VMC.out\" ; \"echo \\\"0 1000 5 0\\\" | .../Energy.x  #energy (<H>/N) + error\" || scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-stripes/datasvmc.d: \"itestr=2\" \"ngen=500000\" \"nscra=200\" \"&vmc nbra=288\" \"&optimization nbra=288 ... nweight=5000 ibinit=50 ... tau=0.02\" || scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-stripes/datprep.d &wavefunction: iesm=10 iesd=98 iback(1)=2 iback(2)=2 iback(3)=2 iback(4)=1 iesfree=2 iesup=1 ieskin=2 stripe=8 ; &nelectrons nelup=132 neldo=156 || programs/vmc_hubbard/Main_stripes_wf.f: \"np=iesm+iesd+iesh+ibacktot+iesfree+iessw+iesup+ieskin\"; \"c     itestr=2 VMC ... c     itestr=-2 Full Minimizator\"; \"parameter(nx=48,L=288,...\"",
+        "source": "run script, VarBench methods repository at ed31bb0 (route1a-nqs-pass 2026-09-24): https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-stripes/vmc_hubbard.sh ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-stripes/datasvmc.d ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-stripes/datprep.d ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/programs/vmc_hubbard/Main_stripes_wf.f#L209 ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/programs/vmc_hubbard/Main_stripes_wf.f#L156 (compute pass 2026-09-24)",
+        "scope": "row",
+        "confidence": "medium",
+        "note": "parameters = np = iesm + iesd + iesh + (iback(1..4)) + iesfree + iessw + iesup + ieskin = 10 + 98 + 0 + 7 + 2 + 0 + 1 + 2 = 120 variational parameters (the code's own formula, Main_stripes_wf.f), matching the 120 optimised values listed in datprep.d after the namelists (Jastrow, backflow, pairing/field and chemical-potential terms, in the order the code reads them; &nelectrons nelup=132 neldo=156; one determinant of backflow orbitals per configuration). The script does NOT optimise: datasvmc.d sets itestr=2 (\"VMC\", measurement with the fixed parameters read from datprep.d; itestr=-2 is the minimiser) and the program README says the input files contain \"the optimal variational parameters\". The run it scripts is one measurement of ngen = 500000 Monte Carlo generations of nbra = 288 = N single-electron proposals each (one walker, nw=1), from which Energy.x takes bins of 1000 and drops the first 5. The &optimization namelist in the same file (nweight=5000 generations per SR step, ibinit=50, tau=0.02) is not read at itestr=2, and no file states how many optimisation steps produced the parameters, so samples and iterations (per optimisation step, and optimisation steps) are null. Doubt: the Fortran as committed is compiled for nx=48, L=288 (Main_stripes_wf.f parameter statement), so for this 288-site instance it matches. Searched for the optimisation run: the script, both input files, programs/vmc_hubbard (README, Main_*/Prep_* sources), the VarBench data file and Hubbard/supplements (Imada_group_overview.md, AFQMC.md), the VarBench paper (arXiv:2302.04919, Sec. S3 on VMC). No time is recorded anywhere."
+      },
+      "verified": {
+        "checked_on": "2026-09-29",
+        "scope": "config",
+        "method": "run script scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-stripes/vmc_hubbard.sh with datprep.d and datasvmc.d, programs/vmc_hubbard/{Prep_stripes_wf.f, Main_stripes_wf.f, Energy.f90, Variance.f} read (varbench/methods@ed31bb0); VarBench history (git clone of github.com/varbench/varbench, partial, read with git log --follow; old names normalised)",
+        "location": "datprep.d: 'ibc=0', 'U=8.d0', 't(1)=1.d0', 't(2)=1.d0', 'nelup=132', 'neldo=156', 'stripe=8', 'ioptr=1'; Prep_stripes_wf.f: 'parameter(nx=48,nh=288,...)', 'c ibc=0 periodic-periodic', 'c for 2D: t_x=t(1) t_y=t(2)', 'c iopt>=0 with p.h.'; datasvmc.d: 'itestr=2' (VMC)",
+        "reported_as": "-193.735 | 0.009 | 19.1 (VarBench upload by L. F. Tocchio)",
+        "conversion": "first uploaded per site '-0.67269 ; 3e-05 ; 2.3e-04' (ltocchio, 2021-09-16); stored total = per site x 288: -0.67269 x 288 = -193.73472 -> -193.735; sigma 3e-05 x 288 = 0.00864 -> 0.009; variance per site^2 2.3e-04 x 288^2 = 19.08 -> 19.1 (Var(H) total)",
+        "note": "48 x 6 torus (the compiled nx = 48, nh = 288; ny = nh/nx = 6), periodic in both directions, t = 1, no t', U = 8 with U n_up n_dn (no constant shift: the diagonal energy is U per doubly occupied site, Main_*_wf.f 'diag(k)=diag(k)-U'), N_up = nelup = 132, N_dn = 288 - neldo = 132 (particle-hole transformed down spins, as the code states for iopt >= 0): the instance. Stripe wavelength 8 as printed. Jastrow + backflow VMC: variational is right. The M11 margins over the uniform state are the physics of the stripe state, not an error. No output log in the repository (scope config). Published corroboration: arXiv:1905.02658v2 Table 1, p = 12: '-0.6726(1) (λ = 8)' (size-averaged), stored -0.67269.",
+        "source_entry": "VB2-varbench-code-hubbard#63 (qmbl-verify 2026-09-29)",
+        "secondary_of": null
+      },
+      "artifacts": {
+        "code": "https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-stripes/vmc_hubbard.sh",
+        "script": "scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-stripes/vmc_hubbard.sh",
+        "read_from": {
+          "quote": "VarBench README.md: \"`Reference`: the literature reference and the code repository to reproduce the result.\" | Reference cell: [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-stripes/vmc_hubbard.sh)",
+          "location": "VarBench table vendor/varbench/Hubbard/rectangular-6x48_288_P_132_8.md, Reference column (VarBench 390a21e); README.md defines the column",
+          "checked_on": "2026-10-22",
+          "pass": "passes/code/code-links-2026-10-22.json"
+        }
+      }
+    },
+    {
+      "energy": -195.322,
+      "sigma": 0.009,
+      "energy_variance": null,
+      "dof": 264,
+      "einf": 484,
+      "v_score": null,
+      "method": "FN-GFMC",
+      "ansatz": "Jastrow + BF",
+      "method_detail": "stripe λ = 8 + Jastrow + backflow",
+      "method_as_published": "FN on the state above",
+      "family": "AFQMC / GFMC",
+      "bound_type": "projected",
+      "bound_type_reason": "fixed[- ]node|^fn\\b|\\bfn",
+      "reference": "[code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_132_8/FN-stripes/fn_hubbard.sh)",
+      "source": "varbench@2024-10-22",
+      "provenance": "imported",
+      "baseline": true,
+      "verified": {
+        "checked_on": "2026-09-29",
+        "scope": "config",
+        "method": "run script scripts/Hubbard/rectangular-6x48_288_P_132_8/FN-stripes/fn_hubbard.sh with datprep.d and datasfn.d, programs/vmc_hubbard/{Prep_stripes_wf.f, Main_stripes_wf.f, Energy.f90, Variance.f} read (varbench/methods@ed31bb0); VarBench history (git clone of github.com/varbench/varbench, partial, read with git log --follow; old names normalised)",
+        "location": "datprep.d: 'ibc=0', 'U=8.d0', 't(1)=1.d0', 't(2)=1.d0', 'nelup=132', 'neldo=156', 'stripe=8', 'ioptr=1'; Prep_stripes_wf.f: 'parameter(nx=48,nh=288,...)', 'c ibc=0 periodic-periodic', 'c for 2D: t_x=t(1) t_y=t(2)', 'c iopt>=0 with p.h.'; datasfn.d: 'itestr=1' (Main_stripes_wf.f: 'c itestr=1 FN'), 'gamma=0.d0', 'etry=-0.67d0'",
+        "reported_as": "-195.322 | 0.009 |  (VarBench upload by L. F. Tocchio)",
+        "conversion": "first uploaded per site '-0.67820 ; 3e-05' (ltocchio, 2021-09-16); stored total = per site x 288: -0.67820 x 288 = -195.32160 -> -195.322; sigma 3e-05 x 288 = 0.00864 -> 0.009",
+        "note": "48 x 6 torus (the compiled nx = 48, nh = 288; ny = nh/nx = 6), periodic in both directions, t = 1, no t', U = 8 with U n_up n_dn (no constant shift: the diagonal energy is U per doubly occupied site, Main_*_wf.f 'diag(k)=diag(k)-U'), N_up = nelup = 132, N_dn = 288 - neldo = 132 (particle-hole transformed down spins, as the code states for iopt >= 0): the instance. Stripe wavelength 8 as printed. Lattice fixed-node GFMC (gamma = 0) on the VMC state: projected is right; its trial energy etry agrees with the result per site. The M3 flag (FN below the best variational bound) is expected: FN improves on its own trial state. No output log in the repository (scope config). FN not printed in the papers.",
+        "source_entry": "VB2-varbench-code-hubbard#64 (qmbl-verify 2026-09-29; reader verification, not in a skeptic's scope; applied by ruling A2, 2026-10-02)",
+        "secondary_of": null
+      },
+      "artifacts": {
+        "code": "https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_132_8/FN-stripes/fn_hubbard.sh",
+        "script": "scripts/Hubbard/rectangular-6x48_288_P_132_8/FN-stripes/fn_hubbard.sh",
+        "read_from": {
+          "quote": "VarBench README.md: \"`Reference`: the literature reference and the code repository to reproduce the result.\" | Reference cell: [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_132_8/FN-stripes/fn_hubbard.sh)",
+          "location": "VarBench table vendor/varbench/Hubbard/rectangular-6x48_288_P_132_8.md, Reference column (VarBench 390a21e); README.md defines the column",
+          "checked_on": "2026-10-22",
+          "pass": "passes/code/code-links-2026-10-22.json"
+        }
+      }
+    },
+    {
+      "energy": -191.85,
+      "sigma": 0.01,
+      "energy_variance": 23.2,
+      "dof": 264,
+      "einf": 484,
+      "v_score": 0.013408842064948323,
+      "method": "VMC",
+      "ansatz": "Jastrow + BF",
+      "method_detail": "uniform BCS + Néel + Jastrow + backflow",
+      "method_as_published": "VMC with uniform BCS pairing and Neel AF (+Jastrow and backflow)",
+      "family": "backflow / Pfaffian",
+      "bound_type": "variational",
+      "bound_type_reason": "vmc|\\brbm\\b|\\brnn\\b|jast",
+      "reference": "[paper](https://doi.org/10.1126/science.adg9774) (Wu et al., Science 386, 296 (2024), arXiv:2302.04919: VarBench dataset, number uploaded by Luca F. Tocchio on 2021-09-24, commit 173a0e2, first per site, -0.66616, in d5307da (2021-09-16)) [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-uniform/vmc_hubbard.sh)",
+      "source": "varbench@2024-10-22",
+      "provenance": "imported",
+      "baseline": true,
+      "compute": {
+        "parameters": 119,
+        "gpu_hours": null,
+        "device": null,
+        "n_devices": null,
+        "samples": null,
+        "wall_clock": null,
+        "cpu_core_hours": null,
+        "bond_dimension": null,
+        "iterations": null,
+        "reported_as": "scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-uniform/vmc_hubbard.sh: \"../../../../programs/vmc_hubbard/Prep_uniform_wf.x < datprep.d > prep.out\" ; \"../../../../programs/vmc_hubbard/Main_uniform_wf.x < datasvmc.d > VMC.out\" ; \"echo \\\"0 1000 5 0\\\" | .../Energy.x  #energy (<H>/N) + error\" || scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-uniform/datasvmc.d: \"itestr=2\" \"ngen=500000\" \"nscra=200\" \"&vmc nbra=288\" \"&optimization nbra=288 ... nweight=5000 ibinit=50 ... tau=0.02\" || scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-uniform/datprep.d &wavefunction: iesm=10 iesd=98 iback(1)=2 iback(2)=2 iback(3)=2 iback(4)=1 iesfree=2 iesup=1 ieskin=1 ; &nelectrons nelup=132 neldo=156 || programs/vmc_hubbard/Main_uniform_wf.f: \"np=iesm+iesd+iesh+ibacktot+iesfree+iessw+iesup+ieskin\"; \"c     itestr=2 VMC ... c     itestr=-2 Full Minimizator\"; \"parameter(nx=45,L=270,...\"",
+        "source": "run script, VarBench methods repository at ed31bb0 (route1a-nqs-pass 2026-09-24): https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-uniform/vmc_hubbard.sh ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-uniform/datasvmc.d ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-uniform/datprep.d ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/programs/vmc_hubbard/Main_uniform_wf.f#L205 ; https://github.com/varbench/methods/blob/ed31bb0f7949cce5be9274bfa67a2d5e7d4383cc/programs/vmc_hubbard/Main_uniform_wf.f#L152 (compute pass 2026-09-24)",
+        "scope": "row",
+        "confidence": "medium",
+        "note": "parameters = np = iesm + iesd + iesh + (iback(1..4)) + iesfree + iessw + iesup + ieskin = 10 + 98 + 0 + 7 + 2 + 0 + 1 + 1 = 119 variational parameters (the code's own formula, Main_uniform_wf.f), matching the 119 optimised values listed in datprep.d after the namelists (Jastrow, backflow, pairing/field and chemical-potential terms, in the order the code reads them; &nelectrons nelup=132 neldo=156; one determinant of backflow orbitals per configuration). The script does NOT optimise: datasvmc.d sets itestr=2 (\"VMC\", measurement with the fixed parameters read from datprep.d; itestr=-2 is the minimiser) and the program README says the input files contain \"the optimal variational parameters\". The run it scripts is one measurement of ngen = 500000 Monte Carlo generations of nbra = 288 = N single-electron proposals each (one walker, nw=1), from which Energy.x takes bins of 1000 and drops the first 5. The &optimization namelist in the same file (nweight=5000 generations per SR step, ibinit=50, tau=0.02) is not read at itestr=2, and no file states how many optimisation steps produced the parameters, so samples and iterations (per optimisation step, and optimisation steps) are null. Doubt: the Fortran as committed is compiled for nx=45, L=270 (Main_uniform_wf.f parameter statement), so for this 288-site instance the program must be edited and recompiled before the script can run. Searched for the optimisation run: the script, both input files, programs/vmc_hubbard (README, Main_*/Prep_* sources), the VarBench data file and Hubbard/supplements (Imada_group_overview.md, AFQMC.md), the VarBench paper (arXiv:2302.04919, Sec. S3 on VMC). No time is recorded anywhere."
+      },
+      "corrections": [
+        {
+          "field": "reference",
+          "to": "[paper](https://doi.org/10.1126/science.adg9774) (Wu et al., Science 386, 296 (2024), arXiv:2302.04919: VarBench dataset, number uploaded by Luca F. Tocchio on 2021-09-24, commit 173a0e2, first per site, -0.66616, in d5307da (2021-09-16)) [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-uniform/vmc_hubbard.sh)",
+          "reported_as": "VarBench upload 173a0e2: -191.85 (first per site, -0.66616, in d5307da (2021-09-16))",
+          "location": "VarBench history of Hubbard/rectangular-6x48_288_P_132_8.md: 2021-09-24, commit 173a0e2",
+          "version_read": "VarBench git history (qmbl-runs/qmbl-verify-2026-09-29/varbench-history, git log -S / git show), read 2026-10-02",
+          "conversion": "none (citation)",
+          "checked_on": "2026-10-02",
+          "reason": "The linked script recompiles programs/vmc_hubbard, whose committed uniform program hard-codes its cluster (parameters nx, nh), so as committed it builds a 45 x 6 cluster, not this instance; the inputs otherwise match it (VB2). His published size-averaged 6 x 48 energies agree with this upload to 1e-4 (arXiv:1905.02658v2 Table 1; arXiv:2111.04623v4 Tables 1 and 2), but the reader found the stored digits only in the upload. So the number is cited to the dataset with the uploader named. Ruling E5 (2026-10-02): a variational row cites the VarBench dataset with the uploader named (ruling 1); the link stays and no row is flagged.",
+          "source_entry": "VB2-varbench-code-hubbard#71 (qmbl-verify 2026-09-29, ambiguous); ruling E5, 2026-10-02",
+          "from": "[code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-uniform/vmc_hubbard.sh)"
+        }
+      ],
+      "artifacts": {
+        "code": "https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-uniform/vmc_hubbard.sh",
+        "script": "scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-uniform/vmc_hubbard.sh",
+        "read_from": {
+          "quote": "VarBench README.md: \"`Reference`: the literature reference and the code repository to reproduce the result.\" | Reference cell: [paper](https://doi.org/10.1126/science.adg9774) (Wu et al., Science 386, 296 (2024), arXiv:2302.04919: VarBench dataset, number uploaded by Luca F. Tocchio on 2021-09-24, commit 173a0e2, first per site, -0.66616, in d5307da (2021-09-16)) [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-uniform/vmc_hubbard.sh)",
+          "location": "VarBench table vendor/varbench/Hubbard/rectangular-6x48_288_P_132_8.md, Reference column (VarBench 390a21e); README.md defines the column",
+          "checked_on": "2026-10-22",
+          "pass": "passes/code/code-links-2026-10-22.json"
+        }
+      }
+    },
+    {
+      "energy": -193.85,
+      "sigma": 0.01,
+      "energy_variance": null,
+      "dof": 264,
+      "einf": 484,
+      "v_score": null,
+      "method": "FN-GFMC",
+      "ansatz": "Jastrow + BF",
+      "method_detail": "uniform BCS + Néel + Jastrow + backflow",
+      "method_as_published": "FN on the state above",
+      "family": "AFQMC / GFMC",
+      "bound_type": "projected",
+      "bound_type_reason": "fixed[- ]node|^fn\\b|\\bfn",
+      "reference": "[paper](https://doi.org/10.1126/science.adg9774) (Wu et al., Science 386, 296 (2024), arXiv:2302.04919: VarBench dataset, number uploaded by Luca F. Tocchio on 2021-09-24, commit 173a0e2, first per site, -0.67309, in d5307da (2021-09-16)) [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_132_8/FN-uniform/fn_hubbard.sh)",
+      "source": "varbench@2024-10-22",
+      "provenance": "imported",
+      "baseline": true,
+      "corrections": [
+        {
+          "field": "reference",
+          "to": "[paper](https://doi.org/10.1126/science.adg9774) (Wu et al., Science 386, 296 (2024), arXiv:2302.04919: VarBench dataset, number uploaded by Luca F. Tocchio on 2021-09-24, commit 173a0e2, first per site, -0.67309, in d5307da (2021-09-16)) [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_132_8/FN-uniform/fn_hubbard.sh)",
+          "reported_as": "VarBench upload 173a0e2: -193.85 (first per site, -0.67309, in d5307da (2021-09-16))",
+          "location": "VarBench history of Hubbard/rectangular-6x48_288_P_132_8.md: 2021-09-24, commit 173a0e2",
+          "version_read": "VarBench git history (qmbl-runs/qmbl-verify-2026-09-29/varbench-history, git log -S / git show), read 2026-10-02",
+          "conversion": "none (citation)",
+          "checked_on": "2026-10-02",
+          "reason": "The linked script recompiles programs/vmc_hubbard, whose committed uniform program hard-codes its cluster (parameters nx, nh), so as committed it builds a 45 x 6 cluster, not this instance; the inputs otherwise match it (VB2). The reader found the fixed-node energies only in the uploads. So the number is cited to the dataset with the uploader named. Ruling E5 (2026-10-02): a variational row cites the VarBench dataset with the uploader named (ruling 1); the link stays and no row is flagged.",
+          "source_entry": "VB2-varbench-code-hubbard#72 (qmbl-verify 2026-09-29, ambiguous); ruling E5, 2026-10-02",
+          "from": "[code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_132_8/FN-uniform/fn_hubbard.sh)"
+        }
+      ],
+      "artifacts": {
+        "code": "https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_132_8/FN-uniform/fn_hubbard.sh",
+        "script": "scripts/Hubbard/rectangular-6x48_288_P_132_8/FN-uniform/fn_hubbard.sh",
+        "read_from": {
+          "quote": "VarBench README.md: \"`Reference`: the literature reference and the code repository to reproduce the result.\" | Reference cell: [paper](https://doi.org/10.1126/science.adg9774) (Wu et al., Science 386, 296 (2024), arXiv:2302.04919: VarBench dataset, number uploaded by Luca F. Tocchio on 2021-09-24, commit 173a0e2, first per site, -0.67309, in d5307da (2021-09-16)) [code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_132_8/FN-uniform/fn_hubbard.sh)",
+          "location": "VarBench table vendor/varbench/Hubbard/rectangular-6x48_288_P_132_8.md, Reference column (VarBench 390a21e); README.md defines the column",
+          "checked_on": "2026-10-22",
+          "pass": "passes/code/code-links-2026-10-22.json"
+        }
+      }
+    },
+    {
+      "energy": -196.416,
+      "sigma": 0.0576,
+      "energy_variance": null,
+      "dof": 264,
+      "einf": 484,
+      "v_score": null,
+      "method": "CP-AFQMC",
+      "ansatz": "stripe",
+      "method_detail": "half-filled stripe, λ = 6",
+      "method_as_published": "CP-AFQMC (half-filled stripe, λ = 6, fully periodic, no pinning fields)",
+      "family": "AFQMC / GFMC",
+      "bound_type": "projected",
+      "bound_type_reason": "projection (GFMC/fixed-node) on a trial state; not a strict variational bound (assigned during source reading)",
+      "reference": "Xu, Shi, Vitali, Qin & Zhang, Stripes and spin-density waves in the doped two-dimensional Hubbard model: Ground state phase diagram, Phys. Rev. Research 4, 013239 (2022), arXiv:2112.02187, doi:10.1103/PhysRevResearch.4.013239",
+      "peer_reviewed": true,
+      "source": "sweep-allresults-2026-10-07",
+      "provenance": "primary",
+      "verified": {
+        "checked_on": "2026-10-07",
+        "method": "source text of arXiv:2112.02187 read locally (arXiv HTML or pypdf layout text); value copied from the harvested cell and the text, no LLM transcription of numbers; single reading",
+        "reported_as": "-0.6820(2)",
+        "note": "Table II, row 48 x 6, column λ = 6 (half-filled stripe state); mixed-estimator constrained-path AFQMC, not a variational bound | Energy per site in units of t, U = 8, hole doping 1/12, 'fully periodic supercells ... with no pinning fields' (Table II caption); 48 x 6 is QMBL's 6 x 48 torus with 132 + 132 electrons.",
+        "secondary_of": null,
+        "journal_read": {
+          "checked_on": "2026-10-15",
+          "scope": "value",
+          "method": "published PDF Phys. Rev. Research 4, 013239 (2022), sources/journal/prresearch4-013239.pdf, sha256 7a4b43d8; compared arXiv:2112.02187v3 (sources/arxiv/2112.02187v3.pdf, sha256 d333009a): Table II identical; pypdf layout mode unless noted",
+          "location": "Table II (p. 013239-6), row 48 x 6, column lambda = 6",
+          "reported_as": "–0.6820(2) per site, units of t",
+          "conversion": "-0.682 x 288 = -196.416; sigma 0.0002 x 288 = 0.0576",
+          "note": "U = 8, delta = 1/12 (Nf = 132 per spin of 288); 'PBC is applied along both directions and the pinning field is removed' (text) / 'Fully periodic supercells ... no pinning fields' (caption). CP-AFQMC with fixed-wavelength trial states, 'without invoking the self-consistency loop in the constraint': projected, not a bound. H = -t sum c^dag c + U sum n_up n_dn + sum v n (pinning v = 0 here), no shift.",
+          "source_entry": "JP10-hubbard-heisenberg#51"
+        }
+      },
+      "corrections": [
+        {
+          "field": "reference",
+          "to": "Xu, Shi, Vitali, Qin & Zhang, Stripes and spin-density waves in the doped two-dimensional Hubbard model: Ground state phase diagram, Phys. Rev. Research 4, 013239 (2022), arXiv:2112.02187, doi:10.1103/PhysRevResearch.4.013239",
+          "reported_as": "title page of arXiv:2112.02187v3: 'Stripes and spin-density waves in the doped two-dimensional Hubbard model: ground state phase diagram'; Crossref 10.1103/PhysRevResearch.4.013239: 'Stripes and spin-density waves in the doped two-dimensional Hubbard model: Ground state phase diagram' (Physical Review Research 4(1), 013239, published 2022-03-28)",
+          "location": "arXiv:2112.02187v3 p. 1; Crossref works/10.1103/PhysRevResearch.4.013239",
+          "version_read": "arXiv:2112.02187v3 PDF (md5 e6220eb6..., = qmbl/sources/2112.02187.pdf), pypdf plain + layout text extracted locally; TeX source arXiv e-print v3 (haoxu_draft.tex lines 664-690); Crossref record of 10.1103/PhysRevResearch.4.013239",
+          "conversion": "none (text field)",
+          "checked_on": "2026-10-07",
+          "reason": "Wrong title: 'Stripe order from the perspective of the Hubbard model' is the title of E. W. Huang, C. B. Mendl, H.-C. Jiang, B. Moritz & T. P. Devereaux, npj Quantum Materials 3 (2018) (printed so as ref. [47] of arXiv:2202.11741v3), not of the cited PRR 4, 013239, whose authors, journal, volume, page and arXiv id the reference gets right. The record-attempts dossier (D-6x48.md) cites Xu et al. by authors, journal and arXiv id without a title; the wrong title enters at make_rows.mjs line 145. Same error on all six Xu et al. rows. Value check passed: Table II row 48 x 6, column λ = 6, '-0.6820(2)' per site; -0.682 x 288 = -196.416 (stored -196.416); sigma 0.0002 x 288 = 0.0576 (stored 0.0576). Fully periodic 48 x 6, U = 8, δ = 1/12 (264 electrons), t' = 0, no pinning field; CP-AFQMC mixed estimate with a fixed stripe trial ('without invoking the self-consistency loop'), 'not variational', so projected is right. No duplicate on the instance.",
+          "source_entry": "RP6-hubbard-j1j2#1",
+          "from": "Xu, Shi, Vitali, Qin & Zhang, Stripe order from the perspective of the Hubbard model, Phys. Rev. Research 4, 013239 (2022), arXiv:2112.02187"
+        }
+      ]
+    },
+    {
+      "energy": -197.6256,
+      "sigma": 0.0576,
+      "energy_variance": null,
+      "dof": 264,
+      "einf": 484,
+      "v_score": null,
+      "method": "CP-AFQMC",
+      "ansatz": "stripe",
+      "method_detail": "2/3-filled stripe, λ = 8",
+      "method_as_published": "CP-AFQMC (2/3-filled stripe, λ = 8, fully periodic, no pinning fields)",
+      "family": "AFQMC / GFMC",
+      "bound_type": "projected",
+      "bound_type_reason": "projection (GFMC/fixed-node) on a trial state; not a strict variational bound (assigned during source reading)",
+      "reference": "Xu, Shi, Vitali, Qin & Zhang, Stripes and spin-density waves in the doped two-dimensional Hubbard model: Ground state phase diagram, Phys. Rev. Research 4, 013239 (2022), arXiv:2112.02187, doi:10.1103/PhysRevResearch.4.013239",
+      "peer_reviewed": true,
+      "source": "sweep-allresults-2026-10-07",
+      "provenance": "primary",
+      "verified": {
+        "checked_on": "2026-10-07",
+        "method": "source text of arXiv:2112.02187 read locally (arXiv HTML or pypdf layout text); value copied from the harvested cell and the text, no LLM transcription of numbers; single reading",
+        "reported_as": "-0.6862(2)",
+        "note": "Table II, row 48 x 6, column λ = 8 (2/3-filled stripe state); mixed-estimator constrained-path AFQMC, not a variational bound | Energy per site in units of t, U = 8, hole doping 1/12, 'fully periodic supercells ... with no pinning fields' (Table II caption); 48 x 6 is QMBL's 6 x 48 torus with 132 + 132 electrons.",
+        "secondary_of": null,
+        "journal_read": {
+          "checked_on": "2026-10-15",
+          "scope": "value",
+          "method": "published PDF Phys. Rev. Research 4, 013239 (2022), sources/journal/prresearch4-013239.pdf, sha256 7a4b43d8; compared arXiv:2112.02187v3 (sources/arxiv/2112.02187v3.pdf, sha256 d333009a): Table II identical; pypdf layout mode unless noted",
+          "location": "Table II (p. 013239-6), row 48 x 6, column lambda = 8",
+          "reported_as": "–0.6862(2) per site, units of t",
+          "conversion": "-0.6862 x 288 = -197.6256; sigma 0.0002 x 288 = 0.0576",
+          "note": "U = 8, delta = 1/12 (Nf = 132 per spin of 288); 'PBC is applied along both directions and the pinning field is removed' (text) / 'Fully periodic supercells ... no pinning fields' (caption). CP-AFQMC with fixed-wavelength trial states, 'without invoking the self-consistency loop in the constraint': projected, not a bound. H = -t sum c^dag c + U sum n_up n_dn + sum v n (pinning v = 0 here), no shift. Record row: the authors' own computation; note the paper concludes the ground state is the filled stripe (lambda = 12) after a combined-trial run, although the lambda = 8 cell is lowest within the bars.",
+          "source_entry": "JP10-hubbard-heisenberg#52"
+        }
+      },
+      "corrections": [
+        {
+          "field": "reference",
+          "to": "Xu, Shi, Vitali, Qin & Zhang, Stripes and spin-density waves in the doped two-dimensional Hubbard model: Ground state phase diagram, Phys. Rev. Research 4, 013239 (2022), arXiv:2112.02187, doi:10.1103/PhysRevResearch.4.013239",
+          "reported_as": "title page of arXiv:2112.02187v3: 'Stripes and spin-density waves in the doped two-dimensional Hubbard model: ground state phase diagram'; Crossref 10.1103/PhysRevResearch.4.013239: 'Stripes and spin-density waves in the doped two-dimensional Hubbard model: Ground state phase diagram' (Physical Review Research 4(1), 013239, published 2022-03-28)",
+          "location": "arXiv:2112.02187v3 p. 1; Crossref works/10.1103/PhysRevResearch.4.013239",
+          "version_read": "arXiv:2112.02187v3 PDF (md5 e6220eb6..., = qmbl/sources/2112.02187.pdf), pypdf plain + layout text extracted locally; TeX source arXiv e-print v3 (haoxu_draft.tex lines 664-690); Crossref record of 10.1103/PhysRevResearch.4.013239",
+          "conversion": "none (text field)",
+          "checked_on": "2026-10-07",
+          "reason": "Wrong title: 'Stripe order from the perspective of the Hubbard model' is the title of E. W. Huang, C. B. Mendl, H.-C. Jiang, B. Moritz & T. P. Devereaux, npj Quantum Materials 3 (2018) (printed so as ref. [47] of arXiv:2202.11741v3), not of the cited PRR 4, 013239, whose authors, journal, volume, page and arXiv id the reference gets right. The record-attempts dossier (D-6x48.md) cites Xu et al. by authors, journal and arXiv id without a title; the wrong title enters at make_rows.mjs line 145. Same error on all six Xu et al. rows. Value check passed: Table II row 48 x 6, column λ = 8, '-0.6862(2)' per site; -0.6862 x 288 = -197.6256 (stored -197.6256); sigma 0.0002 x 288 = 0.0576 (stored 0.0576). Fully periodic 48 x 6, U = 8, δ = 1/12 (264 electrons), t' = 0, no pinning field; CP-AFQMC mixed estimate with a fixed stripe trial ('without invoking the self-consistency loop'), 'not variational', so projected is right. No duplicate on the instance.",
+          "source_entry": "RP6-hubbard-j1j2#2",
+          "from": "Xu, Shi, Vitali, Qin & Zhang, Stripe order from the perspective of the Hubbard model, Phys. Rev. Research 4, 013239 (2022), arXiv:2112.02187"
+        }
+      ]
+    },
+    {
+      "energy": -197.424,
+      "sigma": 0.0576,
+      "energy_variance": null,
+      "dof": 264,
+      "einf": 484,
+      "v_score": null,
+      "method": "CP-AFQMC",
+      "ansatz": "stripe",
+      "method_detail": "filled stripe, λ = 12",
+      "method_as_published": "CP-AFQMC (filled stripe, λ = 12, fully periodic, no pinning fields)",
+      "family": "AFQMC / GFMC",
+      "bound_type": "projected",
+      "bound_type_reason": "projection (GFMC/fixed-node) on a trial state; not a strict variational bound (assigned during source reading)",
+      "reference": "Xu, Shi, Vitali, Qin & Zhang, Stripes and spin-density waves in the doped two-dimensional Hubbard model: Ground state phase diagram, Phys. Rev. Research 4, 013239 (2022), arXiv:2112.02187, doi:10.1103/PhysRevResearch.4.013239",
+      "peer_reviewed": true,
+      "source": "sweep-allresults-2026-10-07",
+      "provenance": "primary",
+      "verified": {
+        "checked_on": "2026-10-07",
+        "method": "source text of arXiv:2112.02187 read locally (arXiv HTML or pypdf layout text); value copied from the harvested cell and the text, no LLM transcription of numbers; single reading",
+        "reported_as": "-0.6855(2)",
+        "note": "Table II, row 48 x 6, column λ = 12 (filled stripe state); mixed-estimator constrained-path AFQMC, not a variational bound | Energy per site in units of t, U = 8, hole doping 1/12, 'fully periodic supercells ... with no pinning fields' (Table II caption); 48 x 6 is QMBL's 6 x 48 torus with 132 + 132 electrons.",
+        "secondary_of": null,
+        "journal_read": {
+          "checked_on": "2026-10-15",
+          "scope": "value",
+          "method": "published PDF Phys. Rev. Research 4, 013239 (2022), sources/journal/prresearch4-013239.pdf, sha256 7a4b43d8; compared arXiv:2112.02187v3 (sources/arxiv/2112.02187v3.pdf, sha256 d333009a): Table II identical; pypdf layout mode unless noted",
+          "location": "Table II (p. 013239-6), row 48 x 6, column lambda = 12",
+          "reported_as": "–0.6855(2) per site, units of t",
+          "conversion": "-0.6855 x 288 = -197.424; sigma 0.0002 x 288 = 0.0576",
+          "note": "U = 8, delta = 1/12 (Nf = 132 per spin of 288); 'PBC is applied along both directions and the pinning field is removed' (text) / 'Fully periodic supercells ... no pinning fields' (caption). CP-AFQMC with fixed-wavelength trial states, 'without invoking the self-consistency loop in the constraint': projected, not a bound. H = -t sum c^dag c + U sum n_up n_dn + sum v n (pinning v = 0 here), no shift.",
+          "source_entry": "JP10-hubbard-heisenberg#53"
+        }
+      },
+      "corrections": [
+        {
+          "field": "reference",
+          "to": "Xu, Shi, Vitali, Qin & Zhang, Stripes and spin-density waves in the doped two-dimensional Hubbard model: Ground state phase diagram, Phys. Rev. Research 4, 013239 (2022), arXiv:2112.02187, doi:10.1103/PhysRevResearch.4.013239",
+          "reported_as": "title page of arXiv:2112.02187v3: 'Stripes and spin-density waves in the doped two-dimensional Hubbard model: ground state phase diagram'; Crossref 10.1103/PhysRevResearch.4.013239: 'Stripes and spin-density waves in the doped two-dimensional Hubbard model: Ground state phase diagram' (Physical Review Research 4(1), 013239, published 2022-03-28)",
+          "location": "arXiv:2112.02187v3 p. 1; Crossref works/10.1103/PhysRevResearch.4.013239",
+          "version_read": "arXiv:2112.02187v3 PDF (md5 e6220eb6..., = qmbl/sources/2112.02187.pdf), pypdf plain + layout text extracted locally; TeX source arXiv e-print v3 (haoxu_draft.tex lines 664-690); Crossref record of 10.1103/PhysRevResearch.4.013239",
+          "conversion": "none (text field)",
+          "checked_on": "2026-10-07",
+          "reason": "Wrong title: 'Stripe order from the perspective of the Hubbard model' is the title of E. W. Huang, C. B. Mendl, H.-C. Jiang, B. Moritz & T. P. Devereaux, npj Quantum Materials 3 (2018) (printed so as ref. [47] of arXiv:2202.11741v3), not of the cited PRR 4, 013239, whose authors, journal, volume, page and arXiv id the reference gets right. The record-attempts dossier (D-6x48.md) cites Xu et al. by authors, journal and arXiv id without a title; the wrong title enters at make_rows.mjs line 145. Same error on all six Xu et al. rows. Value check passed: Table II row 48 x 6, column λ = 12, '-0.6855(2)' per site; -0.6855 x 288 = -197.424 (stored -197.424); sigma 0.0002 x 288 = 0.0576 (stored 0.0576). Fully periodic 48 x 6, U = 8, δ = 1/12 (264 electrons), t' = 0, no pinning field; CP-AFQMC mixed estimate with a fixed stripe trial ('without invoking the self-consistency loop'), 'not variational', so projected is right. No duplicate on the instance.",
+          "source_entry": "RP6-hubbard-j1j2#3",
+          "from": "Xu, Shi, Vitali, Qin & Zhang, Stripe order from the perspective of the Hubbard model, Phys. Rev. Research 4, 013239 (2022), arXiv:2112.02187"
+        }
+      ]
+    }
+  ],
+  "coverage": [
+    {
+      "checked_on": "2026-11-26",
+      "method": "table harvest of cached arXiv sources (match_tables.mjs --all), every matched paper read for this instance",
+      "screened": [
+        "arXiv:2611.26604",
+        "arXiv:2611.16430",
+        "arXiv:2506.08329",
+        "arXiv:2602.02665"
+      ],
+      "found": 0,
+      "note": "Only papers whose tables matched the instance by size were read; not a citation screen."
+    },
+    {
+      "checked_on": "2026-11-26",
+      "method": "citation screen of the seed papers of the arXiv:2302.04919 benchmark instances, restricted to citing works dated 2024 or later whose text names the model at least 3 times: citing works from OpenAlex and Semantic Scholar (scripts/cited_by.mjs)",
+      "screened_count": 61,
+      "found": 0,
+      "note": "116 citing works, 116 on arXiv, 115 fetched; 61 read in full, 54 excluded by a text filter (no energy to four decimals, or no QMBL model named)."
+    },
+    {
+      "checked_on": "2026-11-29",
+      "method": "citation screen of the seed papers of the multi-2302_04919 instances, restricted to citing works dated before 2024 whose text names the model at least 3 times: citing works from OpenAlex and Semantic Scholar (scripts/cited_by.mjs)",
+      "screened": [
+        "arXiv:2303.06672",
+        "arXiv:2303.14108",
+        "arXiv:2210.05871",
+        "arXiv:2306.16877",
+        "arXiv:2308.07669"
+      ],
+      "found": 0,
+      "note": "10 citing works, 10 on arXiv, 10 fetched; 5 read in full, 5 excluded by a text filter (no energy to four decimals, or no QMBL model named)."
+    }
+  ],
+  "url": "https://qmbl.org/i/Hubbard/rectangular-6x48_288_P_132_8/",
+  "per_site_divisor": 288,
+  "per_site_label": "E/site",
+  "best": {
+    "exact": null,
+    "variational": {
+      "energy": -193.735,
+      "sigma": 0.009,
+      "method": "VMC",
+      "ansatz": "Jastrow + BF",
+      "method_detail": "stripe λ = 8 + Jastrow + backflow",
+      "reference": "[code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-stripes/vmc_hubbard.sh)",
+      "bound_type": "variational",
+      "energy_per_site": -0.6726909722222223
+    },
+    "projected": {
+      "energy": -197.6256,
+      "sigma": 0.0576,
+      "method": "CP-AFQMC",
+      "ansatz": "stripe",
+      "method_detail": "2/3-filled stripe, λ = 8",
+      "reference": "Xu, Shi, Vitali, Qin & Zhang, Stripes and spin-density waves in the doped two-dimensional Hubbard model: Ground state phase diagram, Phys. Rev. Research 4, 013239 (2022), arXiv:2112.02187, doi:10.1103/PhysRevResearch.4.013239",
+      "bound_type": "projected",
+      "energy_per_site": -0.6861999999999999
+    },
+    "extrapolated": null,
+    "approximate": null,
+    "below_exact": []
+  },
+  "no_best_reason": null,
+  "record": {
+    "energy": -197.6256,
+    "sigma": 0.0576,
+    "method": "CP-AFQMC",
+    "ansatz": "stripe",
+    "method_detail": "2/3-filled stripe, λ = 8",
+    "reference": "Xu, Shi, Vitali, Qin & Zhang, Stripes and spin-density waves in the doped two-dimensional Hubbard model: Ground state phase diagram, Phys. Rev. Research 4, 013239 (2022), arXiv:2112.02187, doi:10.1103/PhysRevResearch.4.013239",
+    "bound_type": "projected",
+    "energy_per_site": -0.6861999999999999
+  },
+  "no_record_reason": null
+}

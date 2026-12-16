@@ -1,0 +1,10 @@
++ cd qmbl/stripes
++ PYTHONPATH=../../verifier:../gpu_kernels
++ python verify_gen.py ../../state.npz ../../inst.json ../../out/cfg.npz 0
+sampled in 12s, acceptance 0.042
+host_gen: L=288 nup=132 nho=156 U=8.0 keys=['b4_site', 'back_site', 'u', 'w', 'z']
+host_gen: L=288 nup=132 nho=156 U=8.0 keys=['b4_site', 'back_site', 'u', 'w', 'z']
+log psi max deviations: {"host_vs_jax": 2.8421709430404007e-12, "permuted": 0.0, "after_neighbours_mixed_batch": 0.0, "fresh_cache_one_by_one": 1.8758328224066645e-12, "direct_StripeKernel.logpsi": 2.8421709430404007e-12}
+generic E_loc of 32 samples: 0.2s
+E_loc: max|StripeKernel - generic(host)| = 5.12e-13; max|generic(host) - generic(JAX)| (4 samples) = 4.58e-12; max imag 1.3e-14; sampled E/site -0.6749
+PASS

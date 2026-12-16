@@ -1,0 +1,9 @@
+host_gen: L=288 nup=132 nho=156 U=8.0 keys=['b4_site', 'back_site', 'u', 'w', 'z']
+{
+ "n": 64,
+ "max_abs_dlog_abs": 2.8421709430404007e-12,
+ "max_abs_dphase": 2.4492935982947064e-16,
+ "pass": true,
+ "framework": "python",
+ "isolation": "child process in its own user, mount, network and PID namespaces (unshare -rmnpf); the scorer's files read-only to it"
+}

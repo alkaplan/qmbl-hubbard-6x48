@@ -1,0 +1,1 @@
+Hubbard/rectangular-6x48_288_P_132_8: stripe Slater-Jastrow-backflow after full-parameter SR, -0.6730281(371) per site

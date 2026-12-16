@@ -1,0 +1,52 @@
+{
+ "instance_id": "Hubbard/rectangular-6x48_288_P_132_8",
+ "verifier": "op-verify 1 (qrec_verify v1.12)",
+ "measurements": [
+  {
+   "seed": 1,
+   "energy_per_site": -0.6729881954315657,
+   "sigma_per_site": 5.249541945676077e-05,
+   "status": "warn",
+   "qualified": true,
+   "n_samples": 131072,
+   "wall_s": 4557.452287153001,
+   "state_hash": "a5cae4a99809a96b",
+   "variant": "first",
+   "verifier": "op-verify 1 (qrec_verify v1.12)"
+  },
+  {
+   "seed": 2,
+   "energy_per_site": -0.6730681212487866,
+   "sigma_per_site": 5.252437462354071e-05,
+   "status": "warn",
+   "qualified": true,
+   "n_samples": 131072,
+   "wall_s": 5150.158167413,
+   "state_hash": "a5cae4a99809a96b",
+   "variant": "first",
+   "verifier": "op-verify 1 (qrec_verify v1.12)"
+  }
+ ],
+ "variants": [
+  "first",
+  "first"
+ ],
+ "second_sampler": false,
+ "agreement_sigmas": 1.076293963353659,
+ "energy_per_site": -0.6730281363037096,
+ "sigma_per_site": 3.713010004272836e-05,
+ "energy_total": -193.83210325546838,
+ "sigma_total": 0.010693468812305767,
+ "target": {
+  "energy_per_site": -0.6726909722222223,
+  "sigma_per_site": 3.125e-05,
+  "method": "VMC",
+  "reference": "[code](https://github.com/varbench/methods/blob/main/scripts/Hubbard/rectangular-6x48_288_P_132_8/VMC-stripes/vmc_hubbard.sh)"
+ },
+ "gap": -0.0005012168966286294,
+ "new_record": true,
+ "below_estimates": [],
+ "problems": [],
+ "verified": true,
+ "claim_ready": true
+}
